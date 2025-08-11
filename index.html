@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rejoignez-nous pour un dîner amical et gratuit ! Une occasion parfaite de tisser des liens avec vos voisins et amis autour d'un bon repas." />
+  <meta name="description" content="DinerConnect est une plateforme conviviale pour organiser, proposer ou participer à des dîners partagés entre particuliers. Créez du lien autour d’un bon repas !" />
+
+  <!-- Balise Mots-clés (moins utilisée mais encore utile) -->
+  <meta name="keywords" content="dîner partagé, repas collaboratif, rencontre autour d’un repas, partage entre voisins, DinerConnect, repas chez l’habitant, table d’hôtes, communauté locale, cuisine maison, dîner improvisé, connaître ses voisins" />
+
+  <!-- Balise Auteur -->
+  <meta name="author" content="Stéphane Douay" />
+
+  <!-- Balise Open Graph pour les réseaux sociaux -->
+  <meta property="og:title" content="DinerConnect - Partage de repas entre voisins" />
+  <meta property="og:description" content="Organisez ou rejoignez un dîner convivial avec vos voisins et amis grâce à DinerConnect." />
+  <meta property="og:image" content="https://www.votresite.fr/img/dinerconnect-preview.jpg" />
+  <meta property="og:url" content="https://www.votresite.fr" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card (facultatif) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DinerConnect - Dîners partagés et rencontres locales" />
+  <meta name="twitter:description" content="DinerConnect transforme chaque repas en une expérience sociale et chaleureuse." />
+  <meta name="twitter:image" content="https://www.votresite.fr/img/dinerconnect-preview.jpg" />
+  <link rel="icon" type="image/ico" href="img/d27619b2-5568-4eae-bb51-6c77aa44554b.png">
+  <title>DinerConnect</title>
+  <style>
+    :root {
+      --col-white: #fff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #363847, #333131);
+      color: var(--col-white);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+    }
+
+    nav a {
+      color: #ffb3d6;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      padding: 0.5rem;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    section {
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 1rem;
+    }
+
+    .recettes-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-around;
+    }
+
+    .recette {
+      background-color: rgba(0, 0, 0, 0);
+      border: 1px solid #d7ccc8;
+      border-radius: 5px;
+      padding: 5px;
+      width: calc(25% - 0px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .recette:hover {
+      transform: scale(1.03);
+      background: rgba(74, 78, 112, 1);
+    }
+
+    .recette img {
+      width: 100%;
+      border-radius: 5px;
+      height: auto;
+    }
+
+    .recette h3 {
+      color: snow;
+    }
+
+    .recette p {
+      color: blanchedalmond;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 0.5rem;
+    }
+
+    button {
+      background-color: #ff3388;
+      color: white;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 1rem;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .ad-banner {
+      text-align: center;
+      margin: 2rem auto;
+    }
+
+    .ad-banner img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+    }
+
+    #back-to-top {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 30px;
+      z-index: 99;
+      border: none;
+      outline: none;
+      background-color: #ff8a65;
+      color: white;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+      font-size: 20px;
+      width: 50px;
+      height: 50px;
+    }
+
+    #back-to-top:hover {
+      background-color: #5d4037;
+    }
+
+    @media screen and (max-width: 768px) {
+      .recette {
+        width: calc(50% - 20px);
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .recette {
+        width: 100%;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+      .game-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      margin: 2rem auto;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .game-container h2 {
+      margin-top: 0;
+    }
+
+    .game-container input, .game-container button {
+      margin: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: none;
+    }
+
+    .game-container button {
+      background-color: #ff3388;
+      color: white;
+      cursor: pointer;
+    }
+
+    .game-container p {
+      margin: 1rem 0;
+    }
+    #go{
+      color:snow;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+ 
+    <a href="#"></a>
+  
+  <nav>
+    <a href="#concept">Concept</a>
+    <a href="#proposer">Proposer un Dîner</a>
+    <a href="#planning">Planning</a>
+    <a href="#confirmation">Confirmation</a>
+    <a href="#recettes">Recettes</a>
+    <a href="#suggestions">Suggestions</a>
+    <a href="#game">Jeu</a>
+  </nav>
+  <header style="text-align:center; padding:2rem;">
+    <img src="img/voici-pour-ce-soir2 copie.png" width="100%" height="400em" alt="Cook & Share Logo">
+    <div id="concept">
+      <h3>Partagez un repas chez vous, chez eux</h3>
+
+<p>DineConnect, c’est l’art de rassembler autour d’un bon repas.
+Invitez, partagez, dégustez : notre plateforme facilite l’organisation de dîners conviviaux entre amis, voisins ou collègues. Chacun apporte un plat ou une boisson, et ensemble, vous créez une soirée faite de rires, de rencontres et de bons souvenirs.</p>
+
+<p>Que ce soit pour une occasion spéciale ou juste pour le plaisir d’être ensemble, DineConnect simplifie tout : invitations, menu partagé, gestion des contributions.</p>
+
+<p>Rejoignez-nous et transformez chaque dîner en un moment chaleureux et inoubliable. Parce qu’autour de la table, tout est plus simple.</p>
+
+
+
+
+      
+    </div>
+  </header>
+  <section id="proposer">
+    <h2><b>Proposer un Dîner</b></h2>
+    <div class="card">
+      <form id="dinnerForm">
+        <input type="text" id="hostName" placeholder="Nom de l'hôte" required>
+        <input type="tel" id="hostPhone" placeholder="Téléphone de l'hôte" required>
+        <input type="text" id="location" placeholder="Ville / Adresse" required>
+        <input type="date" id="dinnerDate" required>
+        <input type="time" id="dinnerTime" required>
+        <input type="number" id="maxParticipants" placeholder="Nombre maximum de participants" required>
+        <textarea id="menuTheme" placeholder="Thème du repas" required></textarea>
+        <button type="submit">Publier le repas</button>
+      </form>
+    </div>
+  </section>
+  <section id="planning">
+    <h2><b>Planning des Dîners</b></h2>
+    <div class="card">
+      <table id="reservationsTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Nom</th>
+            <th>Téléphone</th>
+            <th>Lieu</th>
+            <th>Heure</th>
+            <th>Nombre max de participants</th>
+            <th>Participants confirmés</th>
+            <th>Thème</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="confirmation">
+    <h2><b>Confirmer votre participation</b></h2>
+    <div class="card">
+      <form id="reservationForm">
+        <select id="dinnerSelect" required>
+          <option value="">-- Choisir un dîner --</option>
+        </select>
+        <input type="text" id="nom" placeholder="Votre prénom" required>
+        <input type="tel" id="telephone" placeholder="Numéro de téléphone" required>
+        <input type="text" id="plat" placeholder="Plat ou boisson que vous apportez" required>
+        <button type="submit">Confirmer</button>
+        <p id="errorMessage" style="color: red; display: none;">Le nombre maximum de participants a été atteint pour ce dîner.</p>
+      </form>
+    </div>
+  </section>
+  
+  <section id="participants">
+    <h2><b>Liste des Participants</b></h2>
+    <div class="card">
+      <table id="participantsTable">
+        <thead>
+          <tr>
+            <th>Dîner</th>
+            <th>Prénom</th>
+            <th>Téléphone</th>
+            <th>Apporte</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="recettes">
+    <h2><b>Idées de Recettes</b></h2>
+    <div class="recettes-container">
+      <div class="recette">
+        <a href="https://www.galbani.fr/recettes/sauces-pour-pates/les-veritables-spaghetti-a-la-carbonara">
+          <img src="https://cosycafe.fr/60-large_default/menu-pates-bolognaise.jpg" alt="Pâtes Carbonara">
+          <h3>Pâtes Carbonara</h3>
+        </a>
+        <p>Une recette classique italienne avec des œufs, du fromage pecorino, du pancetta et du poivre noir.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.ricardocuisine.com/recettes/8440-salade-cesar-la-meilleure">
+          <img src="https://imgs.search.brave.com/SUbYRnwz3qJXeHcxC1j97rtYrrZy1fLsPGd2hxm_dI8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvcHJl/dmlld3MvMDI2Lzg0/Ni84NDUvbm9uXzJ4/L2NhZXNhci1zYWxh/ZC13aGl0ZS1iYWNn/cm91bmQtYWktZ2Vu/ZXJhdGVkLWZyZWUt/cG5nLnBuZw" alt="Salade César">
+          <h3>Salade César</h3>
+        </a>
+        <p>Une salade fraîche avec de la laitue romaine, des croûtons, du parmesan et une délicieuse sauce César.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.750g.com/tarte-aux-pommes-r99700.html">
+          <img src="https://recette4saisons.fr/wp-content/uploads/2023/09/pomme.png" alt="Tarte aux Pommes">
+          <h3>Tarte aux Pommes</h3>
+        </a>
+        <p>Un dessert classique avec une croûte croustillante et une garniture de pommes sucrées et cannelle.</p>
+      </div>
+      <div class="recette">
+        <a href="https://recette4saisons.fr/category/apero/">
+          <img src="https://recette4saisons.fr/wp-content/uploads/2023/11/Petits-souffles-aux-carottes.webp" alt="Petits soufflés aux carottes">
+          <h3>Petits soufflés aux carottes</h3>
+        </a>
+        <p>Des bouchées légères et savoureuses marient la douceur des carottes à la finesse d’un soufflé.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.mon-marche.fr/recette/la-bruschetta-tomates-basilic">
+          <img src="https://imgs.search.brave.com/BH1QimP7ZNVmQOwdS9EHSg45sx-VvV-QJFBZ9OugiNg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9qb3cu/ZnIvX25leHQvaW1h/Z2U_dXJsPWh0dHBz/Oi8vc3RhdGljLmpv/dy5mci84ODB4ODgw/L3JlY2lwZXMvb0Zr/cEhkdmtYZFNrWEEu/cG5nJnc9MjU2MCZx/PTEwMA" alt="Bruschetta tomates-basilic">
+          <h3>Bruschetta tomates-basilic</h3>
+        </a>
+        <p>Un choix délicieux, sain et facile à préparer pour tout apéritif ou rassemblement.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.laboitedufromager.com/la-recette-dun-apero-dinatoire-reussi/">
+          <img src="https://imgs.search.brave.com/NFGbu_1dfckGL_WVOH-zS1lSOqhuqONNzalhBgEPmB0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTIv/NjQ3LzU2OC9zbWFs/bC9zYXZvcnktY2hh/cmN1dGVyaWUtYm9h/cmQtd2l0aC1tZWF0/cy1hbmQtY2hlZXNl/cy1wbmcucG5n" alt="Fromages et Charcuterie">
+          <h3>Fromages et Charcuterie</h3>
+        </a>
+        <p>Idéal pour un dîner, que ce soit en apéritif ou en repas complet.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.cuisineaz.com/recettes/taboule-maison-facile-86627.aspx">
+          <img src="https://imgs.search.brave.com/NFGbu_1dfckGL_WVOH-zS1lSOqhuqONNzalhBgEPmB0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTIv/NjQ3LzU2OC9zbWFs/bC9zYXZvcnktY2hh/cmN1dGVyaWUtYm9h/cmQtd2l0aC1tZWF0/cy1hbmQtY2hlZXNl/cy1wbmcucG5n" alt="Fromages et Charcuterie">
+          <h3>Fromages et Charcuterie</h3>
+        </a>
+        <p>Idéal pour un dîner, que ce soit en apéritif ou en repas complet.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.cuisineaz.com/diaporamas/15-menus-d-ete-pour-recevoir-sans-prise-de-tete-5566/interne/1.aspx">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMU-IBN5OO-ZX735Jm48U0RnT-748kBGf6GuDrA0-jGoq_8qGt2Ds7V6Vtk39UhOA7Ou3pbXsclu6vVi1BotqzHn9jXLEwP3u8hwUVU1QYd3EZp2SZR2x8rP24mIUPJ-yJguy-b7tA8EU0/s1600/taboule.png">
+          <h3>Taboulé maison facile</h3>
+        </a>
+        <p>Idéal pour un dîner, que ce soit en apéritif ou en repas complet.</p>
+      </div>
+      <div class="recette">
+        <a href="https://www.demotivateur.fr/food/15-idees-de-repas-entre-ami-a-partager-31757">
+          <img src="https://www.pizza-vire.com/wp-content/uploads/2019/02/pizza-4-fromages-300x300.png">
+          <h3>Tarte au fromage</h3>
+        </a>
+        <p>Tarte fondante au fromage, croustillante et dorée, un pur moment de réconfort savoureux.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section id="game">
+    <div class="game-container">
+      <h2>Jeu : Deviner le nombre</h2>
+      <p>Devinez un nombre entre 1 et 100.</p>
+      <input type="number" id="guessInput" min="1" max="100" placeholder="Votre devinette">
+      <button id="guessButton">Deviner</button>
+      <p id="message"></p>
+    </div>
+  </section>
+
+  <script>
+    // Votre code JavaScript existant ici
+
+    // Code pour le jeu "Deviner le nombre"
+    document.addEventListener('DOMContentLoaded', function() {
+      const guessInput = document.getElementById('guessInput');
+      const guessButton = document.getElementById('guessButton');
+      const message = document.getElementById('message');
+
+      let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+      guessButton.addEventListener('click', function() {
+        const userGuess = parseInt(guessInput.value);
+
+        if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+          message.textContent = 'Veuillez entrer un nombre valide entre 1 et 100.';
+          return;
+        }
+
+        if (userGuess < randomNumber) {
+          message.textContent = 'Trop petit! Essayez encore.';
+        } else if (userGuess > randomNumber) {
+          message.textContent = 'Trop grand! Essayez encore.';
+        } else {
+          message.textContent = 'Félicitations! Vous avez deviné le bon nombre.';
+          randomNumber = Math.floor(Math.random() * 100) + 1; // Génère un nouveau nombre
+        }
+
+        guessInput.value = '';
+      });
+    });
+  </script>
+  <section>
+    <div id="suggestions">
+      <h2><b>Améliorez notre site</b></h2>
+      <p>Vous avez des suggestions pour améliorer notre site ? Faites-le nous savoir !</p>
+      <form action="/submit_feedback" method="post">
+        <label for="feedback">Votre feedback:</label>
+        <textarea id="feedback" name="feedback" rows="4" required></textarea>
+        
+        <button type="submit"><a href="mailto:http://sdouay1er@gmail.com"><div id="go">Envoyer</div></a></button>
+        
+      </form>
+    </div>
+  </section>
+  <button id="back-to-top" title="Retour en haut">↑</button>
+  <footer style="text-align:center; padding:2rem; font-size:0.9rem; color:#ccc;">
+    &copy; 2025 Stéphane DOUAY. Tous droits réservés.<br>
+    <a href="#conf" style="color:#ccc; text-decoration:underline;">Politique de confidentialité</a>
+    <div id="conf">
+      <blockquote>
+      <h4>Politique de Confidentialité de DineConnect</h4>
+      <h5>1. Introduction</h5>
+      <p>Bienvenue sur DineConnect. Nous nous engageons à protéger la vie privée et la sécurité de nos utilisateurs. </p>
+      <h5>2. Informations que nous collectons</h5>
+      <p>Nous pouvons collecter les types d'informations suivantes :</p>
+      
+        <p>Informations personnelles : Lorsque vous réservez un dîner, nous pouvons collecter des informations personnelles telles que votre nom, adresse e-mail, numéro de téléphone, et adresse postale.</p>
+      
+      <h5>3. Utilisation des informations</h5>
+      <p>Les informations que nous collectons peuvent être utilisées pour :</p>
+      <br>
+        <p>Personnaliser votre expérience sur notre site.</p>
+        <p>Améliorer notre site web.</p>
+        <p>Vous envoyer des e-mails périodiques concernant les nouveautés ou d'autres produits et services.</p>
+      
+      <h5>4. Protection des informations</h5>
+      <p>Nous mettons en œuvre une variété de mesures de sécurité pour préserver la sécurité de vos informations personnelles.</p>
+      <h5>5. Partage des informations</h5>
+      <p>Nous ne vendons, n'échangeons ni ne transférons vos informations personnelles à des tiers. </p>
+      <h5>6. Cookies</h5>
+      <p>Notre site utilise des cookies pour améliorer l'expérience utilisateur. Les cookies sont de petits fichiers qui un site ou son fournisseur de services transfère sur le disque dur de votre ordinateur par l'intermédiaire de votre navigateur Web (si vous le permettez) qui permettent aux systèmes du site de reconnaître votre navigateur et de capturer et se souvenir de certaines informations.</p>
+      <h5>7. Vos droits</h5>
+      <p>Vous avez le droit de demander l'accès à vos informations personnelles, de les corriger ou de les supprimer. Vous pouvez également vous désinscrire de nos communications à tout moment en suivant les instructions de désabonnement dans les e-mails que vous recevez.</p>
+      <h5>8. Modifications de la politique de confidentialité</h5>
+      <p>Nous nous réservons le droit de mettre à jour ou de modifier cette politique de confidentialité à tout moment. Toute modification sera publiée sur cette page.</p>
+      <h5>9. Contactez-nous</h5>
+      <p>Si vous avez des questions concernant cette politique de confidentialité, vous pouvez nous contacter à l'adresse suivante : http://wwwstephanedouay.eu.</p>
+      </blockquote>
+    </div>
+  </footer>
+  <script>
+    let dinners = [];
+    const dinnerForm = document.getElementById('dinnerForm');
+    const reservationForm = document.getElementById('reservationForm');
+    const dinnerSelect = document.getElementById('dinnerSelect');
+    const dinnerTableBody = document.querySelector('#reservationsTable tbody');
+    const participantsTableBody = document.querySelector('#participantsTable tbody');
+    const errorMessage = document.getElementById('errorMessage');
+
+    function addDinnerToTableAndSelect(dinner) {
+      const row = dinnerTableBody.insertRow();
+      row.insertCell(0).textContent = dinner.date;
+      row.insertCell(1).textContent = dinner.nom;
+      row.insertCell(2).textContent = dinner.phone;
+      row.insertCell(3).textContent = dinner.lieu;
+      row.insertCell(4).textContent = dinner.heure;
+      row.insertCell(5).textContent = dinner.maxParticipants;
+      row.insertCell(6).textContent = '0';
+      row.insertCell(7).textContent = dinner.theme;
+
+      const label = `${dinner.date} - ${dinner.lieu} : ${dinner.theme}`;
+      const option = document.createElement('option');
+      option.value = label;
+      option.textContent = label;
+      dinnerSelect.appendChild(option);
+
+      dinners.push({
+        label: label,
+        maxParticipants: dinner.maxParticipants,
+        currentParticipants: 0
+      });
+    }
+
+    dinnerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const dinner = {
+        nom: document.getElementById('hostName').value,
+        phone: document.getElementById('hostPhone').value,
+        lieu: document.getElementById('location').value,
+        date: document.getElementById('dinnerDate').value,
+        heure: document.getElementById('dinnerTime').value,
+        maxParticipants: document.getElementById('maxParticipants').value,
+        theme: document.getElementById('menuTheme').value
+      };
+      addDinnerToTableAndSelect(dinner);
+      dinnerForm.reset();
+    });
+
+    reservationForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const selectedDinnerLabel = dinnerSelect.value;
+      const selectedDinner = dinners.find(d => d.label === selectedDinnerLabel);
+
+      if (selectedDinner.currentParticipants >= selectedDinner.maxParticipants) {
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      const nom = document.getElementById('nom').value;
+      const telephone = document.getElementById('telephone').value;
+      const plat = document.getElementById('plat').value;
+
+      const row = participantsTableBody.insertRow();
+      row.insertCell(0).textContent = selectedDinnerLabel;
+      row.insertCell(1).textContent = nom;
+      row.insertCell(2).textContent = telephone;
+      row.insertCell(3).textContent = plat;
+
+      const dinnerRow = Array.from(dinnerTableBody.rows).find(row => row.cells[7].textContent === selectedDinner.theme);
+      if (dinnerRow) {
+        const participantsCell = dinnerRow.cells[6];
+        participantsCell.textContent = parseInt(participantsCell.textContent) + 1;
+      }
+
+      selectedDinner.currentParticipants++;
+      errorMessage.style.display = 'none';
+      reservationForm.reset();
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var backToTopButton = document.getElementById("back-to-top");
+      window.onscroll = function() {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+          backToTopButton.style.display = "block";
+        } else {
+          backToTopButton.style.display = "none";
+        }
+      };
+      backToTopButton.onclick = function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      };
+    });
+  </script>
+</body>
+</html>
